@@ -1,0 +1,75 @@
+# n8n-nodes-working-days
+
+Calculate business-day deadlines, analyse periods and retrieve day information using the [Working Days API v1.3](https://api.workingdays.org/1.3/api-documentation).
+
+This is a community node for [n8n](https://n8n.io/). It is not currently verified by n8n.
+
+## Installation
+
+After the first npm release, install `n8n-nodes-working-days` through **Settings → Community nodes** on a self-hosted n8n instance that allows community packages. npm publication does not automatically make the node available on n8n Cloud.
+
+## Credentials
+
+Create a **Working Days API** credential using a direct API key from Working Days. RapidAPI keys are not supported. The key is stored using n8n credentials and sent in the `key` HTTP header, never in the query URL.
+
+Testing the credential makes one authenticated day-information request and consumes one day of API quota. Never embed keys in workflow examples or issue reports.
+
+## Operations
+
+| Operation | Purpose | Main inputs |
+| --- | --- | --- |
+| Get Day Information | Retrieve working hours, holidays and commemorations | Date |
+| Add Working Days | Calculate a deadline forwards or backwards | Start Date, Working Days, Include Start Date |
+| Analyse Period | Count days and working hours over an inclusive period | Start Date, End Date, Start Time, End Time |
+
+All operations share country, preset configuration or custom profile, and holiday language selections. Available countries, configurations and languages are loaded from the API catalogue. An empty configuration or language means the country default. A custom profile is selected instead of a preset and must belong to the selected country.
+
+Dates use `YYYY-MM-DD` without UTC conversion. For today's date, use the n8n expression `{{ $now.toFormat('yyyy-MM-dd') }}`; it follows the workflow time zone. Start and end times use local `HH:MM` values.
+
+**Add Working Days:** use a non-zero integer. Negative values move backwards. Include Start Date is enabled by default, matching the API: the start date counts if it is a working day. Disable it to count strictly after (or before) that date. When chaining deadlines, disable it in the following node to avoid counting the previous result again.
+
+**Analyse Period:** both dates are included. Default times `00:00` and `23:59` cover complete boundary days. The end must not precede the start.
+
+The API response is returned unchanged. Commemorations do not themselves make a date a public holiday or custom date. n8n processes each input item separately and supports expressions for parameters.
+
+## Examples
+
+Import a JSON workflow from [`examples`](examples), select your own credential on the Working Days node, then execute it:
+
+- `get-day-information.json`: Australia's Remembrance Day, 11 November 2026.
+- `add-working-days.json`: add 10 working days after today using the US default calendar.
+- `analyse-period.json`: analyse 5–9 January 2026 using the US default calendar (five working days).
+
+These workflows contain no credentials and are inactive. They use the package-installed node identifier. For a development instance loading `dist` through `N8N_CUSTOM_EXTENSIONS`, n8n uses `CUSTOM.workingDays`: add the node manually there, or replace the example node type with that identifier before importing. Do not mix the custom-directory and package-installed copies in one workflow.
+
+## Quota and errors
+
+API quota is based on days analysed, not simply on request count. Period analyses and deadline calculations can consume multiple days. Each input item, manual rerun or retry can consume additional quota. API access and quotas are separate from n8n hosting costs.
+
+HTTP errors are handled by n8n's standard mechanisms; the node does not add automatic retries. Handle invalid keys, invalid parameters, quota exhaustion and service outages explicitly. A failed request must not be interpreted as a non-working day.
+
+## Development
+
+```sh
+npm ci --ignore-scripts --legacy-peer-deps
+npm run build
+npm run lint
+npm test
+npm pack
+```
+
+The lockfile pins development dependencies. The release was tested locally with Node.js 22.15.0 and n8n 2.8.4. Other versions have not yet been validated.
+
+On Windows, with n8n installed globally, run `./start-local.ps1` in PowerShell to load the compiled `dist` directory and listen on localhost only. Open http://localhost:5678. Restart n8n after rebuilding and refresh the browser. Data and credentials remain in n8n's standard user directory.
+
+Alternatively, `docker compose up -d` starts the development container. The compose file tracks the stable image and is not a reproducible release-test environment. Do not run both instances on port 5678. `docker compose down` stops it; keep the volume to retain your data.
+
+Automated tests cover metadata loading, credentials and operation routing. The three operations, deadline chaining and additional edge cases were also tested successfully by the maintainer in the local n8n interface. Automated tests do not replace authenticated end-to-end testing.
+
+This package is independent of the PHP website's deployment process. Do not deploy this source directory to the public website; `.htaccess` denies Apache access.
+
+## Support and license
+
+Report connector issues through [GitHub Issues](https://github.com/workingdays-team/n8n-nodes-working-days/issues), without keys, credentials or personal data. For API account questions, contact contact@workingdays.org.
+
+[MIT](LICENSE). Copyright 2026 WorkingDays.

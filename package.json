@@ -1,0 +1,54 @@
+{
+  "name": "n8n-nodes-working-days",
+  "version": "0.1.0",
+  "description": "Working Days API v1.3 calendar and business-day information for n8n",
+  "license": "MIT",
+  "homepage": "https://api.workingdays.org",
+  "keywords": [
+    "n8n-community-node-package"
+  ],
+  "author": {
+    "name": "WorkingDays",
+    "email": "contact@workingdays.org"
+  },
+  "scripts": {
+    "build": "n8n-node build",
+    "lint": "n8n-node lint",
+    "dev": "n8n-node dev",
+    "test": "npm run build && node --test tests/*.test.cjs",
+    "prepack": "npm run build",
+    "prepublishOnly": "npm run lint && npm test"
+  },
+  "files": [
+    "dist",
+    "examples"
+  ],
+  "n8n": {
+    "n8nNodesApiVersion": 1,
+    "strict": true,
+    "credentials": [
+      "dist/credentials/WorkingDaysApi.credentials.js"
+    ],
+    "nodes": [
+      "dist/nodes/WorkingDays/WorkingDays.node.js"
+    ]
+  },
+  "devDependencies": {
+    "@n8n/node-cli": "1.4.3",
+    "n8n-workflow": "^3.4.2",
+    "typescript": "5.9.2"
+  },
+  "peerDependencies": {
+    "n8n-workflow": "*"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/workingdays-team/n8n-nodes-working-days.git"
+  },
+  "bugs": {
+    "url": "https://github.com/workingdays-team/n8n-nodes-working-days/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

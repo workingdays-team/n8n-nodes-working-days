@@ -1,0 +1,17 @@
+# Development only: accessible from this computer, not the public network.
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:stable
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      GENERIC_TIMEZONE: Europe/Paris
+      TZ: Europe/Paris
+      N8N_CUSTOM_EXTENSIONS: /opt/working-days
+      N8N_DIAGNOSTICS_ENABLED: "false"
+      N8N_PERSONALIZATION_ENABLED: "false"
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./dist:/opt/working-days:ro
+volumes:
+  n8n_data:
