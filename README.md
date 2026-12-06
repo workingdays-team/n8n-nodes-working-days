@@ -6,7 +6,7 @@ This is a community node for [n8n](https://n8n.io/). It is not currently verifie
 
 ## Installation
 
-After the first npm release, install `n8n-nodes-working-days` through **Settings → Community nodes** on a self-hosted n8n instance that allows community packages. npm publication does not automatically make the node available on n8n Cloud.
+Install `n8n-nodes-working-days` through **Settings → Community nodes** on a self-hosted n8n instance that allows community packages. npm publication does not automatically make the node available on n8n Cloud.
 
 ## Credentials
 
@@ -73,3 +73,9 @@ This package is independent of the PHP website's deployment process. Do not depl
 Report connector issues through [GitHub Issues](https://github.com/workingdays-team/n8n-nodes-working-days/issues), without keys, credentials or personal data. For API account questions, contact contact@workingdays.org.
 
 [MIT](LICENSE). Copyright 2026 WorkingDays.
+
+## Publishing releases
+
+Releases are published by `.github/workflows/publish.yml` on version tags such as `v0.1.1`. The tag must match `package.json`. GitHub Actions runs lint, tests and the build before publishing with npm provenance.
+
+Configure the npm Trusted Publisher once: owner `workingdays-team`, repository `n8n-nodes-working-days`, workflow `publish.yml`, environment left blank. No npm token is stored in GitHub. After setup, update both package manifests and the changelog, commit, and push the matching version tag. Do not publish verification candidates from a local machine.

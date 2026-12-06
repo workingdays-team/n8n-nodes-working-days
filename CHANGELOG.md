@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Publish releases through GitHub Actions with npm provenance.
+- No changes to node operations or API parameters.
+
 ## 0.1.0 — initial release candidate
 
 - Get Day Information, Add Working Days and Analyse Period for Working Days API v1.3.

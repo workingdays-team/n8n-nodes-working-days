@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-working-days",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Working Days API v1.3 calendar and business-day information for n8n",
   "license": "MIT",
   "homepage": "https://api.workingdays.org",
