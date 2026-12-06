@@ -66,8 +66,6 @@ Alternatively, `docker compose up -d` starts the development container. The comp
 
 Automated tests cover metadata loading, credentials and operation routing. The three operations, deadline chaining and additional edge cases were also tested successfully by the maintainer in the local n8n interface. Automated tests do not replace authenticated end-to-end testing.
 
-This package is independent of the PHP website's deployment process. Do not deploy this source directory to the public website; `.htaccess` denies Apache access.
-
 ## Support and license
 
 Report connector issues through [GitHub Issues](https://github.com/workingdays-team/n8n-nodes-working-days/issues), without keys, credentials or personal data. For API account questions, contact contact@workingdays.org.
