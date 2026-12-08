@@ -17,17 +17,19 @@
         "countryCode": "US",
         "calendarMode": "preset",
         "configuration": "",
-        "holidayLanguage": "EN",
         "operation": "analysePeriod",
         "startDate": "2026-01-05",
         "endDate": "2026-01-09",
-        "startTime": "00:00",
-        "endTime": "23:59"
+        "options": {
+          "startTime": "00:00",
+          "endTime": "23:59",
+          "holidayLanguage": "EN"
+        }
       },
       "id": "day",
       "name": "Working Days",
       "type": "n8n-nodes-working-days.workingDays",
-      "typeVersion": 1,
+      "typeVersion": 2,
       "position": [
         280,
         0

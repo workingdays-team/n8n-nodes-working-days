@@ -19,10 +19,16 @@ Testing the credential makes one authenticated day-information request and consu
 | Operation | Purpose | Main inputs |
 | --- | --- | --- |
 | Get Day Information | Retrieve working hours, holidays and commemorations | Date |
-| Add Working Days | Calculate a deadline forwards or backwards | Start Date, Working Days, Include Start Date |
-| Analyse Period | Count days and working hours over an inclusive period | Start Date, End Date, Start Time, End Time |
+| Add Working Days | Calculate a deadline forwards or backwards | Start Date, Working Days |
+| Analyse Period | Count days and working hours over an inclusive period | Start Date, End Date |
 
 All operations share country, preset configuration or custom profile, and holiday language selections. Available countries, configurations and languages are loaded from the API catalogue. An empty configuration or language means the country default. A custom profile is selected instead of a preset and must belong to the selected country.
+
+In new nodes, **Options → Add Option** contains **Include Start Date** (Add Working Days), **Start Time** and **End Time** (Analyse Period), and **Holiday Language Name or ID** (all operations). Omitting these options uses the API defaults described below.
+
+### Existing workflows
+
+Updating the npm package preserves existing workflows: saved nodes with `typeVersion: 1` continue to use their original top-level fields, expressions and defaults. Newly added nodes and the bundled examples use `typeVersion: 2` with the Options collection. No automatic workflow migration is performed. To replace an old node with a new one, copy its optional settings and expressions into Options before removing the old node; do not simply change `typeVersion` in exported JSON.
 
 Dates use `YYYY-MM-DD` without UTC conversion. For today's date, use the n8n expression `{{ $now.toFormat('yyyy-MM-dd') }}`; it follows the workflow time zone. Start and end times use local `HH:MM` values.
 
@@ -64,7 +70,7 @@ On Windows, with n8n installed globally, run `./start-local.ps1` in PowerShell t
 
 Alternatively, `docker compose up -d` starts the development container. The compose file tracks the stable image and is not a reproducible release-test environment. Do not run both instances on port 5678. `docker compose down` stops it; keep the volume to retain your data.
 
-Automated tests cover metadata loading, credentials and operation routing. The three operations, deadline chaining and additional edge cases were also tested successfully by the maintainer in the local n8n interface. Automated tests do not replace authenticated end-to-end testing.
+Automated tests cover metadata loading, credentials, operation routing, version-specific option visibility and preservation of existing workflow settings. The optional `tests/core-routing.cjs` integration suite exercises the host n8n routing and expression engines without sending HTTP requests: set `N8N_CORE_ROUTING_FILE` to the host installation's `n8n-core/dist/execution-engine/routing-node.js`, then run `node --test tests/core-routing.cjs`. This suite was also validated on n8n 2.8.4 for version 0.2.0. The three operations, deadline chaining and additional edge cases were also tested successfully by the maintainer in the local n8n interface. Automated tests do not replace authenticated end-to-end testing.
 
 ## Support and license
 
@@ -74,6 +80,6 @@ Report connector issues through [GitHub Issues](https://github.com/workingdays-t
 
 ## Publishing releases
 
-Releases are published by `.github/workflows/publish.yml` on version tags such as `v0.1.1`. The tag must match `package.json`. GitHub Actions runs lint, tests and the build before publishing with npm provenance.
+Releases are published by `.github/workflows/publish.yml` on version tags such as `v0.2.0`. The tag must match `package.json`. GitHub Actions runs lint, tests and the build before publishing with npm provenance.
 
 Configure the npm Trusted Publisher once: owner `workingdays-team`, repository `n8n-nodes-working-days`, workflow `publish.yml`, environment left blank. No npm token is stored in GitHub. After setup, update both package manifests and the changelog, commit, and push the matching version tag. Do not publish verification candidates from a local machine.

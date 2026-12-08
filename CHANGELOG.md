@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.0 — 2026-12-08
+
+- New nodes group Include Start Date, Start Time, End Time and Holiday Language under Options.
+- Existing workflows retain node version 1 and their original settings, expressions and API behavior; new nodes use version 2.
+- Updated importable examples to the new Options layout.
+
 ## 0.1.1
 
 - Publish releases through GitHub Actions with npm provenance.

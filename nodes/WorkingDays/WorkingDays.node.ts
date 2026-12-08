@@ -12,7 +12,7 @@ async function catalogue(context: ILoadOptionsFunctions): Promise<Country[]> {
 /** Declarative HTTP action: n8n handles credentials, per-item expressions and response pairing. */
 export class WorkingDays implements INodeType {
  description: INodeTypeDescription = {
-  displayName: 'Working Days', name: 'workingDays', icon: {light: 'file:workingDays.svg', dark: 'file:workingDays.svg'}, group: ['transform'], version: 1,
+  displayName: 'Working Days', name: 'workingDays', icon: {light: 'file:workingDays.svg', dark: 'file:workingDays.svg'}, group: ['transform'], version: [1, 2],
   subtitle: '={{$parameter.operation}}', usableAsTool: true,
   description: 'Calculate deadlines, analyse periods and get day information from Working Days',
   defaults: {name: 'Working Days'}, inputs: [NodeConnectionTypes.Main], outputs: [NodeConnectionTypes.Main],
@@ -48,15 +48,15 @@ export class WorkingDays implements INodeType {
    // Match the API default, but send an explicit 0/1 to avoid ambiguous boolean query serialization.
    {displayName: 'Include Start Date', name: 'includeStart', type: 'boolean', default: true,
     description: 'Whether the start date counts if it is a working day',
-    displayOptions: {show: {operation: ['addWorkingDays']}},
+    displayOptions: {show: {'@version': [1], operation: ['addWorkingDays']}},
     routing: {send: {type: 'query', property: 'include_start', value: '={{$value ? 1 : 0}}'}}},
    {displayName: 'Start Time', name: 'startTime', type: 'string', default: '00:00',
     description: 'Local start time in HH:MM format. The default includes the whole first day.',
-    displayOptions: {show: {operation: ['analysePeriod']}},
+    displayOptions: {show: {'@version': [1], operation: ['analysePeriod']}},
     routing: {send: {type: 'query', property: 'start_time'}}},
    {displayName: 'End Time', name: 'endTime', type: 'string', default: '23:59',
     description: 'Local end time in HH:MM format. The default includes the whole last day.',
-    displayOptions: {show: {operation: ['analysePeriod']}},
+    displayOptions: {show: {'@version': [1], operation: ['analysePeriod']}},
     routing: {send: {type: 'query', property: 'end_time'}}},
    {displayName: 'Calendar', name: 'calendarMode', type: 'options', default: 'preset', options: [
     {name: 'Preset Configuration', value: 'preset'}, {name: 'Custom Profile', value: 'profile'},
@@ -72,7 +72,30 @@ export class WorkingDays implements INodeType {
    {displayName: 'Holiday Language Name or ID', name: 'holidayLanguage', type: 'options', default: '',
     description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
     typeOptions: {loadOptionsMethod: 'getHolidayLanguages', loadOptionsDependsOn: ['countryCode']},
+    displayOptions: {show: {'@version': [1]}},
     routing: {send: {type: 'query', property: 'holiday_language', value: '={{$value || undefined}}'}}},
+   // Version 1 remains available so saved workflows keep their original field
+   // paths, expressions and defaults. New nodes use version 2's Options UI.
+   {displayName: 'Options', name: 'options', type: 'collection', placeholder: 'Add Option', default: {},
+    displayOptions: {show: {'@version': [2]}},
+    options: [
+     {displayName: 'End Time', name: 'endTime', type: 'string', default: '23:59',
+      description: 'Local end time in HH:MM format. The default includes the whole last day.',
+      displayOptions: {show: {'/operation': ['analysePeriod']}},
+      routing: {send: {type: 'query', property: 'end_time'}}},
+     {displayName: 'Holiday Language Name or ID', name: 'holidayLanguage', type: 'options', default: '',
+      description: 'Choose from the list, or specify an ID using an <a href="https://docs.n8n.io/code/expressions/">expression</a>',
+      typeOptions: {loadOptionsMethod: 'getHolidayLanguages', loadOptionsDependsOn: ['countryCode']},
+      routing: {send: {type: 'query', property: 'holiday_language', value: '={{$value || undefined}}'}}},
+     {displayName: 'Include Start Date', name: 'includeStart', type: 'boolean', default: true,
+      description: 'Whether the start date counts if it is a working day',
+      displayOptions: {show: {'/operation': ['addWorkingDays']}},
+      routing: {send: {type: 'query', property: 'include_start', value: '={{$value ? 1 : 0}}'}}},
+     {displayName: 'Start Time', name: 'startTime', type: 'string', default: '00:00',
+      description: 'Local start time in HH:MM format. The default includes the whole first day.',
+      displayOptions: {show: {'/operation': ['analysePeriod']}},
+      routing: {send: {type: 'query', property: 'start_time'}}},
+    ]},
   ],
  };
  methods = {loadOptions: {

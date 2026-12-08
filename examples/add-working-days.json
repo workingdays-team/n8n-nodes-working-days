@@ -17,16 +17,18 @@
         "countryCode": "US",
         "calendarMode": "preset",
         "configuration": "",
-        "holidayLanguage": "EN",
         "operation": "addWorkingDays",
         "startDate": "={{ $now.toFormat('yyyy-MM-dd') }}",
         "increment": 10,
-        "includeStart": false
+        "options": {
+          "includeStart": false,
+          "holidayLanguage": "EN"
+        }
       },
       "id": "day",
       "name": "Working Days",
       "type": "n8n-nodes-working-days.workingDays",
-      "typeVersion": 1,
+      "typeVersion": 2,
       "position": [
         280,
         0
