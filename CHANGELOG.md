@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 — 2026-12-18
+
+- Identify authenticated n8n requests in Working Days usage statistics, including credential tests.
+
 ## 0.2.0 — 2026-12-08
 
 - New nodes group Include Start Date, Start Time, End Time and Holiday Language under Options.

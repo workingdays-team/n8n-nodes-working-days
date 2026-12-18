@@ -12,6 +12,8 @@ Install `n8n-nodes-working-days` through **Settings → Community nodes** on a s
 
 Create a **Working Days API** credential using a direct API key from Working Days. RapidAPI keys are not supported. The key is stored using n8n credentials and sent in the `key` HTTP header, never in the query URL.
 
+Authenticated requests include the static header `X-WorkingDays-Client: n8n` for aggregate usage statistics. It contains no workflow or instance identifier.
+
 Testing the credential makes one authenticated day-information request and consumes one day of API quota. Never embed keys in workflow examples or issue reports.
 
 ## Operations
