@@ -2,11 +2,23 @@
 
 Calculate business-day deadlines, analyse periods and retrieve day information using the [Working Days API v1.3](https://api.workingdays.org/1.3/api-documentation).
 
-This is a community node for [n8n](https://n8n.io/). It is not currently verified by n8n.
+[**✓ Verified by n8n**](https://n8n.io/integrations/working-days/) · Available on **n8n Cloud** and **self-hosted n8n**.
 
 ## Installation
 
-Install `n8n-nodes-working-days` through **Settings → Community nodes** on a self-hosted n8n instance that allows community packages. npm publication does not automatically make the node available on n8n Cloud.
+### n8n Cloud and self-hosted n8n
+
+The instance owner installs Working Days once for everyone on the instance.
+
+1. Open a workflow and select **+** to add a node.
+2. Search for **Working Days** and select the result with the verified badge.
+3. Select **Install**, then choose a Working Days action and [connect your API key](#credentials).
+
+If Working Days is missing, ask your instance owner to check that [verified community nodes are enabled](https://docs.n8n.io/integrations/community-nodes/installation/verified-install/).
+
+### Alternative installation for self-hosted n8n
+
+If your instance allows community packages, open **Settings → Community nodes**, select **Install** and enter `n8n-nodes-working-days`.
 
 ## Credentials
 
